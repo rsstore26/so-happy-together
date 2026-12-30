@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>So Happy Together ❤️</title>
+<link rel="preload" as="audio" href="assets/happy-together.mp3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--wine:#4a0510;--wine2:#6d0a1c;--cream:#f6ead8;--gold:#d9b98a}
+html{scroll-behavior:smooth}
+body{font-family:'Amiri',serif;background:radial-gradient(120% 60% at 50% 0%,#7d1024 0%,var(--wine2) 45%,var(--wine) 100%);color:var(--cream);overflow-x:hidden;min-height:100vh}
+body.locked{overflow:hidden;height:100vh}
+.lace{background-image:radial-gradient(circle at 12px 12px,rgba(246,234,216,.14) 2px,transparent 3px),radial-gradient(circle at 36px 36px,rgba(246,234,216,.10) 2px,transparent 3px);background-size:48px 48px}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(120% 70% at 50% 0%,#7d1024,var(--wine) 75%);transition:opacity .8s}
+#gate.open{opacity:0;pointer-events:none}
+#gate .heart{font-size:54px;animation:beat 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.15)}45%{transform:scale(1.05)}}
+#gate h1{font-family:'Aref Ruqaa',serif;font-size:34px}
+#gate p{opacity:.85;font-size:19px}
+#code{width:min(320px,85vw);padding:14px 18px;border-radius:999px;border:2px solid var(--gold);background:rgba(0,0,0,.25);color:var(--cream);font-size:20px;text-align:center;outline:none;font-family:inherit}
+#code::placeholder{color:rgba(246,234,216,.5)}
+#openBtn{padding:13px 42px;border:none;border-radius:999px;background:var(--cream);color:var(--wine);font-family:inherit;font-size:21px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#gate .err{color:#ffb3c0;min-height:26px;font-size:18px}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+/* music */
+#musicBtn{position:fixed;bottom:18px;inset-inline-end:18px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(74,5,16,.85);color:var(--cream);font-size:22px;cursor:pointer;display:none}
+#musicBtn.show{display:block}
+/* envelope */
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:40px 20px;text-align:center}
+#hero h2{font-family:'Aref Ruqaa',serif;font-size:30px}
+.envWrap{position:relative;width:min(340px,88vw);height:300px;cursor:pointer}
+.letter{position:absolute;left:6%;right:6%;top:8px;height:250px;background:linear-gradient(#fff8ec,#f3e5cd);color:#5b1220;border-radius:10px;padding:22px 18px;z-index:1;visibility:hidden;opacity:0;transform:translateY(70px) scale(.96);transition:transform 1.2s cubic-bezier(.2,.8,.25,1),opacity .5s,visibility 0s .1s;box-shadow:0 14px 34px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.envWrap.open .letter{visibility:visible;opacity:1;transform:translateY(-96px) scale(1);z-index:3}
+.letter .date{letter-spacing:2px;font-size:17px;color:#8a5a2b}
+.letter .big{font-family:'Aref Ruqaa',serif;font-size:27px;line-height:1.5}
+.letter p{font-size:20px;line-height:1.7}
+.envBack{position:absolute;left:0;right:0;bottom:0;height:210px;background:linear-gradient(160deg,#8c142c,#5d0817);border-radius:14px;z-index:0}
+.envFront{position:absolute;left:0;right:0;bottom:0;height:210px;z-index:2;border-radius:14px;background:linear-gradient(115deg,transparent 49.5%,rgba(0,0,0,.22) 50%,transparent 50.5%),linear-gradient(-115deg,transparent 49.5%,rgba(0,0,0,.22) 50%,transparent 50.5%),linear-gradient(#7d1024,#570716);clip-path:polygon(0 22%,50% 62%,100% 22%,100% 100%,0 100%)}
+.flap{position:absolute;left:0;right:0;bottom:118px;height:104px;z-index:4;background:linear-gradient(#9c1a34,#6d0a1c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s}
+.envWrap.open .flap{transform:rotateX(180deg);z-index:0}
+.seal{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:5;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c22747,#7d0d24);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:opacity .4s}
+.envWrap.open .seal{opacity:0}
+.tapHint{opacity:.85;font-size:19px;animation:bob 1.8s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+/* sections */
+section{max-width:680px;margin:0 auto;padding:70px 24px}
+.line{font-size:clamp(21px,5.6vw,27px);line-height:2;text-align:center;margin:0 auto 34px;opacity:.12;transform:translateY(26px);will-change:opacity,transform}
+.line.heartLine{font-family:'Aref Ruqaa',serif;font-size:clamp(28px,7vw,38px);color:#ffd9e2}
+.photoCard{margin:50px auto;max-width:520px}
+.frame{border:10px solid var(--cream);outline:2px dashed rgba(246,234,216,.7);outline-offset:-16px;border-radius:18px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.frame img{width:100%;display:block}
+/* burgundy collage */
+.collage{max-width:520px;margin:50px auto;background:radial-gradient(circle at 20% 30%,#8c142c,#570716 75%);border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.5);position:relative}
+.collage .top{position:relative}
+.collage .top img{width:100%;height:300px;object-fit:cover;object-position:center 28%;display:block}
+.badge{position:absolute;bottom:-34px;inset-inline-start:18px;width:118px;height:104px;background:var(--cream);color:#7d0d24;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:700;letter-spacing:1px;clip-path:path('M59 100 C20 72 4 50 4 30 C4 12 18 2 33 2 C46 2 55 10 59 20 C63 10 72 2 85 2 C100 2 114 12 114 30 C114 50 98 72 59 100 Z');padding:14px}
+.collage .lower{padding:56px 26px 30px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.collage .framed{width:min(300px,78%);border:12px solid var(--cream);outline:2px dashed rgba(125,13,36,.55);outline-offset:-18px;border-radius:14px;overflow:hidden}
+.collage .framed img{width:100%;display:block}
+.collage .cap{font-family:'Aref Ruqaa',serif;font-size:26px;text-align:center;line-height:1.7}
+.collage .cap small{display:block;font-size:18px;letter-spacing:3px;opacity:.9}
+/* map album */
+#album h2{font-family:'Aref Ruqaa',serif;text-align:center;font-size:34px;margin-bottom:8px}
+#album .sub{text-align:center;opacity:.85;font-size:19px;margin-bottom:30px}
+.map{position:relative;padding:10px 0 30px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.pin{position:relative;z-index:1;width:62%;margin:0 auto 64px;background:#fff8ec;padding:10px 10px 26px;border-radius:8px;box-shadow:0 16px 34px rgba(0,0,0,.45);cursor:pointer}
+.pin:nth-child(odd){margin-inline-start:2%;transform:rotate(-3deg)}
+.pin:nth-child(even){margin-inline-end:2%;transform:rotate(3deg)}
+.pin img{width:100%;display:block;border-radius:4px}
+.pin::before{content:'❤️';position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:24px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.closing{text-align:center;padding:40px 24px 90px}
+.closing .big{font-family:'Aref Ruqaa',serif;font-size:34px}
+.closing p{font-size:21px;opacity:.9;margin-top:10px}
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:60;background:rgba(20,2,6,.94);display:none;align-items:center;justify-content:center}
+#lightbox.show{display:flex}
+#lightbox img{max-width:94vw;max-height:86vh;border-radius:12px;border:6px solid var(--cream)}
+#lightbox button{position:absolute;background:rgba(246,234,216,.14);color:var(--cream);border:1px solid var(--gold);width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+#lbClose{top:18px;inset-inline-end:18px}
+#lbPrev{bottom:26px;inset-inline-start:26px}
+#lbNext{bottom:26px;inset-inline-end:26px}
+</style>
+</head>
+<body class="locked">
+<audio id="song" src="assets/happy-together.mp3" preload="auto" loop></audio>
+
+<div id="gate" class="lace">
+  <div class="heart">❤️</div>
+  <h1>عندي إلك مفاجأة</h1>
+  <p>للبداية… ادخلي الكود السري</p>
+  <input id="code" type="text" placeholder="الكود السري" autocomplete="off" autocapitalize="none">
+  <button id="openBtn">افتحي ❤</button>
+  <div class="err" id="err"></div>
+</div>
+
+<button id="musicBtn" aria-label="الموسيقى">🎵</button>
+
+<main id="content" hidden>
+  <div id="hero" class="lace">
+    <h2>إلك… قبل ما تبلش السنة الجديدة</h2>
+    <div class="envWrap" id="envelope" role="button" aria-label="افتحي الظرف">
+      <div class="envBack"></div>
+      <div class="letter">
+        <div class="date">1 January 2027</div>
+        <div class="big">سنة جديدة تبدأ ..</div>
+        <p>وحبك بقلبي يزيد أكثر من العام وأكثر من كل السنين</p>
+      </div>
+      <div class="envFront"></div>
+      <div class="flap"></div>
+      <div class="seal">❤️</div>
+    </div>
+    <div class="tapHint" id="tapHint">اكبسي على الظرف ✉️</div>
+  </div>
+
+  <section id="msg1">
+    <p class="line">إلى من آوت إليه الروح قبل أن تلتقي الأيادي،</p>
+    <p class="line">يا أنيسَ السنينِ كلِّها، ورفيقَ المواقف حين تضيقُ بي الدروب، ومأمني الذي إذا مالَ الزمانُ بي اعتدل، وإذا ضاقَ صدري اتَّسعَ بك.</p>
+    <p class="line">ها هو عامٌ يمضي، وعامٌ جديدٌ يُقبلُ علينا، وأنا أراكَ في تفاصيلِ عمري الصغيرةٍ والكبيرة، في طمأنينةِ سكونِ قلبي بمجردِ حضورك، وفي يقينِ أنَّ اللّٰه قد وهبني رفيقًا يعرفُ قدرَ المودّة، ويصونُ عهدَ الأمانة.</p>
+    <p class="line">كأنَّك الوطنُ الذي لا يُغادرُ القلب، ولا تُبدِّله الأيامُ مهما تغيَّرت، وما تبقَّى من العمرِ لا أريدهُ الا معك.</p>
+    <p class="line">لا أريدهُ أيامًا تُعاشُ فحسب، بل لحظاتٍ تُحسُّ بك، ونبضًا يلهجُ بالدعاء لك في كلّ حين.</p>
+    <p class="line">فكن لي كما أنتَ دائمًا، سكنَ الروح، وإجابةَ الدعاء، وحكايتي التي تزدادُ جمالًا مع كلَّ عام جديد.</p>
+    <p class="line heartLine">أحبك. ❤️</p>
+  </section>
+
+  <section style="padding-top:0;padding-bottom:0">
+    <div class="collage lace">
+      <div class="top">
+        <img src="assets/main-top.jpg" alt="">
+        <div class="badge"><span>H'S FINALLY</span><span>TOGETHER</span></div>
+      </div>
+      <div class="lower">
+        <div class="framed"><img src="assets/main-frame.jpg" alt=""></div>
+        <div class="cap">إلى أحسن أقدار الله في حياتي…<small>2027 - 1 - 1</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="msg2">
+    <p class="line">بين يديك يبتدى عامي،<br>وبين ذراعيك أريد أن أعيش أعوامي كلها.</p>
+    <p class="line">ومع بداية عام ٢٠٢٧، لا أتمنى من الدنيا سوى أن تبقى بجانبي، وأن نمضي أعوامنا معًا، نصنع ذكريات لا تُنسى، ونعيش حبًا لا تغيّره الأيام ولا تطفئه السنين.</p>
+    <p class="line">أريدك في كل أعوامي القادمة، في أفراحي وأيامي العادية، في بداياتي ونهاياتي، أريد أن تكون أنت الحكاية التي لا أمل من عيشها، والوجهة التي يعود إليها قلبي دائمًا.</p>
+    <p class="line">كل عام وأنت أجمل أقداري، وكل عام ونحن معًا، وأحبك أكثر مما مضى.</p>
+  </section>
+
+  <section id="msg3">
+    <p class="line">ختامًا، في يوم من عامٍ جديد 2027</p>
+    <p class="line">لا أقول أحبك فقط<br>بل أقول</p>
+    <p class="line">أختارك قلبًا لا يُبدّل<br>ويدًا لا تفلت</p>
+    <p class="line heartLine">وحبًا أريد أن أعيشه معك في كل عام</p>
+  </section>
+
+  <section id="album">
+    <h2>خريطة صورنا 🗺️❤️</h2>
+    <p class="sub">كل صورة محطة… وكل محطة حكاية</p>
+    <div class="map" id="map"></div>
+  </section>
+
+  <div class="closing">
+    <div class="big">So happy together ❤️</div>
+    <p>كل عام وانتِ معي… وكل عام وأنا إلك</p>
+  </div>
+</main>
+
+<div id="lightbox">
+  <img id="lbImg" alt="">
+  <button id="lbClose">✕</button>
+  <button id="lbPrev">›</button>
+  <button id="lbNext">‹</button>
+</div>
+
+<script>
+const song=document.getElementById('song');
+const gate=document.getElementById('gate');
+const codeInput=document.getElementById('code');
+const err=document.getElementById('err');
+const musicBtn=document.getElementById('musicBtn');
+let muted=false;
+function tryOpen(){
+  const v=codeInput.value.trim().toLowerCase().replace(/\s+/g,' ');
+  if(v==='so happy together'){
+    song.volume=1; song.play().catch(()=>{});
+    gate.classList.add('open');
+    document.body.classList.remove('locked');
+    document.getElementById('content').hidden=false;
+    musicBtn.classList.add('show');
+    setTimeout(()=>gate.remove(),900);
+    requestAnimationFrame(updateLines);
+  }else{
+    err.textContent='الكود مش صح… جرّبي كمان مرة ❤️';
+    codeInput.classList.remove('shake'); void codeInput.offsetWidth; codeInput.classList.add('shake');
+  }
+}
+document.getElementById('openBtn').addEventListener('click',tryOpen);
+codeInput.addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen();});
+musicBtn.addEventListener('click',()=>{
+  if(song.paused){song.play().catch(()=>{});muted=false;}
+  else{muted=!muted;song.muted=muted;}
+  musicBtn.textContent=(muted||song.paused)?'🔇':'🎵';
+});
+const envelope=document.getElementById('envelope');
+envelope.addEventListener('click',()=>{
+  envelope.classList.add('open');
+  document.getElementById('tapHint').textContent='انزلي لتحت… الرسالة بتكمل معك ↓';
+},{once:true});
+/* scroll-driven lines: progress tied to scroll position/speed */
+const lines=[...document.querySelectorAll('.line')];
+function updateLines(){
+  const vh=innerHeight;
+  for(const el of lines){
+    const r=el.getBoundingClientRect();
+    const p=Math.min(1,Math.max(0,(vh*0.92-r.top)/(vh*0.45)));
+    el.style.opacity=(0.12+0.88*p).toFixed(3);
+    el.style.transform=`translateY(${((1-p)*26).toFixed(1)}px)`;
+  }
+}
+addEventListener('scroll',()=>requestAnimationFrame(updateLines),{passive:true});
+addEventListener('resize',updateLines);
+/* photo map */
+const map=document.getElementById('map');
+const N=20;
+let pathD='';
+for(let i=0;i<N;i++){
+  const x=i%2?78:22, y=(i+0.5)*(100/N);
+  pathD+=(i?' L':'M')+x+' '+y;
+}
+map.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${pathD}" fill="none" stroke="#d9b98a" stroke-width="0.7" stroke-dasharray="2.2 2.2" stroke-linecap="round" opacity="0.75"/></svg>`;
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+let cur=0;
+function showLb(i){cur=(i+N)%N;lbImg.src=`assets/album-${String(cur+1).padStart(2,'0')}.jpg`;lb.classList.add('show');}
+for(let i=0;i<N;i++){
+  const d=document.createElement('div');d.className='pin';
+  d.innerHTML=`<img loading="lazy" src="assets/album-${String(i+1).padStart(2,'0')}.jpg" alt="">`;
+  d.addEventListener('click',()=>showLb(i));
+  map.appendChild(d);
+}
+document.getElementById('lbClose').onclick=()=>lb.classList.remove('show');
+document.getElementById('lbPrev').onclick=e=>{e.stopPropagation();showLb(cur-1);};
+document.getElementById('lbNext').onclick=e=>{e.stopPropagation();showLb(cur+1);};
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('show');});
+</script>
+</body>
+</html>
